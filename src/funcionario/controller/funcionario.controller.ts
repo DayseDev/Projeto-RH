@@ -1,0 +1,45 @@
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseIntPipe, Post, Put } from "@nestjs/common";
+import { Funcionario } from "../entities/funcionario.entity";
+import { FuncionarioService } from "../service/funcionario.service";
+
+@Controller("/funcionarios")
+export class FuncionarioController {
+    constructor(private readonly funcionarioService: FuncionarioService) { }
+
+    @Get()
+    @HttpCode(HttpStatus.OK)
+    findAll(): Promise<Funcionario[]> {
+        return this.funcionarioService.findAll();
+    }
+
+    @Get('/:id')
+    @HttpCode(HttpStatus.OK)
+    findById(@Param('id', ParseIntPipe) id: number): Promise<Funcionario> {
+        return this.funcionarioService.findById(id);
+    }
+
+    @Get('/nome/:nome')
+    @HttpCode(HttpStatus.OK)
+    findAllByTitulo(@Param('nome') nome: string): Promise<Funcionario[]> {
+        return this.funcionarioService.findAllName(nome);
+    }
+
+    @Post()
+    @HttpCode(HttpStatus.CREATED)
+    create(@Body() funcionario: Funcionario) : Promise<Funcionario>{
+        return this.funcionarioService.create(funcionario);
+    }
+
+    @Put()
+    @HttpCode(HttpStatus.CREATED)
+    update(@Body() funcionario: Funcionario) : Promise<Funcionario>{
+        return this.funcionarioService.update(funcionario);
+    }
+
+    @Delete('/:id')
+    @HttpCode(HttpStatus.NO_CONTENT)
+    delete(@Param('id', ParseIntPipe) id: number){
+        return this.funcionarioService.delete(id);
+    }
+
+}
